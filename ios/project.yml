@@ -1,6 +1,6 @@
 name: ytm-rs
 options:
-  bundleIdPrefix: io.github.grapedjuice
+  bundleIdPrefix: app.aerimusic
   deploymentTarget:
     iOS: "15.0"
 targets:
@@ -14,7 +14,7 @@ targets:
         CFBundleVersion: "0.4.0"
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: io.github.grapedjuice.ytm-rs
+        PRODUCT_BUNDLE_IDENTIFIER: app.aerimusic.ios
         PRODUCT_NAME: ytm-rs
         EXECUTABLE_NAME: ytm-rs
         INFOPLIST_FILE: Info.plist

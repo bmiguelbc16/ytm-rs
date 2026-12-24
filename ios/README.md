@@ -1,6 +1,6 @@
 # ytm-rs for iOS
 
-This folder contains the iOS app bundle configuration, XcodeGen project specification, and Rust build scripts for **ytm-rs**.
+This folder contains the iOS app bundle configuration, XcodeGen project specification, and Rust build scripts for **Aeri** (ytm-rs).
 
 ## How it works
 - **Display & GPU:** Uses `eframe` with `wgpu` on Apple Metal (`Metal` backend + Kawarp background shader).
@@ -18,9 +18,9 @@ sh ios/build.sh
 ```
 
 Outputs:
-- `target/ios/sim/YT Music.app` (iOS Simulator `aarch64-apple-ios-sim`)
-- `target/ios/device/YT Music.app` (iOS Device `aarch64-apple-ios`)
-- `target/ios/ytm-rs_<version>_ios.ipa` (unsigned `.ipa` payload; sign with your Apple Developer team or AltStore/Sideloadly to install on a physical device)
+- `target/ios/sim/Aeri.app` (iOS Simulator `aarch64-apple-ios-sim`)
+- `target/ios/device/Aeri.app` (iOS Device `aarch64-apple-ios`)
+- `target/ios/Aeri-ios-<version>-unsigned.ipa` (unsigned `.ipa` payload; sign with your Apple Developer team or AltStore/Sideloadly to install on a physical device)
 
 ## Installing on Simulator or Xcode
 

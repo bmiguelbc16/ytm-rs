@@ -1,5 +1,5 @@
 #!/bin/sh
-# Package an iOS YT Music.app bundle (and .ipa for device builds).
+# Package an iOS Aeri.app bundle (and .ipa for device builds).
 #
 #   sh ios/bundle.sh <binary> <version> <out dir> [sim|device]
 set -e
@@ -14,7 +14,7 @@ here=$(cd "$(dirname "$0")" && pwd)
 icon="$here/../assets/icon/icon.png"
 mkdir -p "$out"
 out_abs=$(cd "$out" && pwd)
-app="$out_abs/YT Music.app"
+app="$out_abs/Aeri.app"
 
 rm -rf "$app"
 mkdir -p "$app"
@@ -54,8 +54,8 @@ echo "Bundled $app"
 if [ "$kind" = "device" ]; then
     payload_root="$tmp/ipa"
     mkdir -p "$payload_root/Payload"
-    cp -R "$app" "$payload_root/Payload/YT Music.app"
-    ipa="$(dirname "$out_abs")/ytm-rs_${version}_ios.ipa"
+    cp -R "$app" "$payload_root/Payload/Aeri.app"
+    ipa="$(dirname "$out_abs")/Aeri-ios-${version}-unsigned.ipa"
     rm -f "$ipa"
     (cd "$payload_root" && zip -qry "$ipa" Payload)
     echo "Packaged $ipa"
