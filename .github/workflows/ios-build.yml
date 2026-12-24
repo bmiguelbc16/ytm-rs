@@ -1,0 +1,59 @@
+name: iOS IPA (unsigned)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - ios-port
+    paths:
+      - "src/**"
+      - "ios/**"
+      - "Cargo.toml"
+      - "Cargo.lock"
+      - "build.rs"
+      - "vendor/**"
+      - "assets/icon/**"
+      - ".github/workflows/ios-build.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  ios-device:
+    runs-on: macos-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Show Xcode and Rust
+        run: |
+          sw_vers
+          xcodebuild -version
+          xcrun --sdk iphoneos --show-sdk-version
+          rustc --version
+          cargo --version
+
+      - name: Add iOS device target
+        run: rustup target add aarch64-apple-ios
+
+      - name: Build Aeri for iOS device
+        env:
+          IOS_TARGETS: device
+        run: sh ios/build.sh "$PWD/target/ios"
+
+      - name: List artifacts and checksum
+        id: ipa
+        run: |
+          ls -la target/ios target/ios/device || true
+          ipa=$(find target/ios -maxdepth 1 -name '*.ipa' | head -1)
+          test -n "$ipa"
+          shasum -a 256 "$ipa" | tee "$ipa.sha256"
+          echo "path=$ipa" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: aeri-ios-unsigned-ipa
+          path: |
+            target/ios/*.ipa
+            target/ios/*.ipa.sha256
+          if-no-files-found: error
